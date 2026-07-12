@@ -23,8 +23,8 @@
 | 阶段 | 目标 | 状态 |
 |---|---|---|
 | L1 环境搭建 | ESP-IDF v5.5.2 + ESP32-C5 hello_world 编译 | 已完成 |
-| L2 烧录验证 | 识别开发板 COM 口，烧录 hello_world | 待插板 |
-| L3 雷达读取 | LD2410D 原始 UART 数据读取 | 待开始 |
+| L2 烧录验证 | 识别开发板 COM 口，烧录 hello_world | 已完成，COM17 |
+| L3 雷达读取 | LD2410D 原始 UART 数据读取 | 测试工程已创建，待接线烧录 |
 | L4 MQTT 闭环 | ESP32-C5 上报 MQTT，电脑端订阅 | 待开始 |
 | L5 本地联动 | 仪表盘、灯/蜂鸣器、异常规则 | 待开始 |
 | L6 云端摘要 | 手机推送 + 大模型摘要 | 待开始 |
@@ -62,6 +62,7 @@ idf.py -p COMx flash monitor
 .
 ├── docs/                         # 项目规划、协作流程、硬件记录
 ├── esp_projects/hello_world_c5/   # ESP-IDF hello_world 验证工程
+├── esp_projects/radar_uart_test/  # LD2410D UART 原始数据打印工程
 ├── 第一阶段_环境搭建记录.md
 ├── 隐盾康灵_完整操作文档_调整版.docx
 ├── 项目说明.docx
@@ -71,9 +72,8 @@ idf.py -p COMx flash monitor
 
 ## 近期执行顺序
 
-1. 插上 ESP-SensairShuttle，确认新增非蓝牙 COM 口。
-2. 烧录并监控 hello_world。
-3. 用 USB-TTL 或 ESP32-C5 读取 LD2410D 原始 UART 数据。
-4. 写最小雷达解析程序，先输出 presence/motion。
-5. 接 MQTTX/Mosquitto，完成 `home/yindun/#` 主题上报。
-
+1. 按硬件丝印确认 ESP-SensairShuttle 的 5V、GND、GPIO4。
+2. 接线：LD2410D VCC -> 5V，GND -> GND，TX -> GPIO4。
+3. 烧录 `esp_projects/radar_uart_test`。
+4. 查看串口中是否出现 `RX xx bytes` 和十六进制数据。
+5. 数据稳定后再写最小雷达解析程序，输出 presence/motion。

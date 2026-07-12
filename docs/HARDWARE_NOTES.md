@@ -34,5 +34,27 @@
 
 - ESP-SensairShuttle 实际外置引脚编号。
 - 哪个 GPIO 最适合做 UART RX。
-- 板子插入电脑后枚举出的真实 COM 口。
+- 板子插入电脑后枚举出的真实 COM 口：COM17。
 
+## 当前雷达测试固件
+
+路径：
+
+```text
+E:\iot\esp_projects\radar_uart_test
+```
+
+默认接线：
+
+```text
+LD2410D VCC -> ESP-SensairShuttle 5V
+LD2410D GND -> ESP-SensairShuttle GND
+LD2410D TX  -> ESP-SensairShuttle GPIO4
+LD2410D RX  -> 暂不接
+```
+
+固件行为：
+
+- 每 0.5 秒读取一次 UART1。
+- 有数据时打印 `RX xx bytes` 和十六进制内容。
+- 无数据时提示检查 VCC/GND/TX/GPIO4 和波特率。
