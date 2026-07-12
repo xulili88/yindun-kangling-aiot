@@ -1,0 +1,31 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+~$*
+
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ESP-IDF build outputs
+**/build/
+**/managed_components/
+**/dependencies.lock
+**/sdkconfig.old
+
+# Local VS Code machine paths
+**/.vscode/settings.json
+**/.vscode/ipch/
+
+# Secrets and local configs
+*.env
+secrets/
+wifi_config.*
+api_keys.*
+
+# Generated render/check artifacts
+render_check/
+
