@@ -1,0 +1,15 @@
+{
+  "source": "simulator",
+  "device_id": "sensair-c5-demo",
+  "presence": true,
+  "motion": true,
+  "distance_m": 1.86,
+  "energy": 74,
+  "signal_dbm": -58,
+  "abnormal_seconds": 0,
+  "state": "active",
+  "event": "motion",
+  "raw_bytes": 0,
+  "raw_hex_head": "",
+  "ts": "2026-07-17T00:00:00+08:00"
+}

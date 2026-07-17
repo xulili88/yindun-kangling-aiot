@@ -9,6 +9,12 @@
 - 杜邦线
 - 1K、2K、1/4W 电阻
 
+## 关键采购确认
+
+- ESP-SensairShuttle 外接 GPIO 4Pin 口：官方原理图标注为 `HC-1.0-4PWT`，买 `1.0mm 间距 4Pin 转杜邦线`。
+- LD2410D 雷达端小插座：与 ESP 板子接口不是同一个规格，按雷达模块卖家/实测规格另买对应转杜邦线。
+- 第一阶段 LD2410D 不从 ESP 外接 GPIO 口取电；雷达 VCC 用 5V 供电，ESP 与雷达共地，雷达 TX 通过 1K 电阻接 ESP GPIO4。
+
 ## 技术路线
 
 1. LD2410D 通过 UART 输出人体存在/运动状态。
@@ -72,8 +78,8 @@ idf.py -p COMx flash monitor
 
 ## 近期执行顺序
 
-1. 按硬件丝印确认 ESP-SensairShuttle 的 5V、GND、GPIO4。
-2. 接线：LD2410D VCC -> 5V，GND -> GND，TX -> GPIO4。
+1. 购买 ESP-SensairShuttle 外接 GPIO 用的 `1.0mm 间距 4Pin 转杜邦线`。
+2. 接线：LD2410D VCC -> 5V，GND -> GND 共地，TX -> 1K 电阻 -> ESP CN4 GPIO4。
 3. 烧录 `esp_projects/radar_uart_test`。
 4. 查看串口中是否出现 `RX xx bytes` 和十六进制数据。
 5. 数据稳定后再写最小雷达解析程序，输出 presence/motion。

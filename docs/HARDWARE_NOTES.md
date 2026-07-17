@@ -22,6 +22,13 @@
 - 再解析 presence/motion。
 - 不直接承诺医疗级跌倒检测，只做疑似异常提醒。
 
+单独测试记录：
+
+- 2026-07-13：LD2410D 通过 HLK-LD02-KIT 底板 Type-C 接入电脑，枚举为 `COM18: USB-SERIAL`。
+- XCOM 参数：256000 baud, 8 data bits, 1 stop bit, no parity, HEX display。
+- 结果：接收窗口持续输出十六进制数据；无人和手靠近时均有持续输出。
+- 备注：当前 XCOM 数据肉眼难以直接判断有人/无人状态，后续应使用官方雷达工具或 ESP32-C5 原始帧读取进一步确认协议帧和状态字节。
+
 ## 接线原则
 
 - LD2410D VCC 接 5V，GND 接 GND。
@@ -30,10 +37,31 @@
 - 若雷达 TX 空闲电压接近 5V，用 1K + 2K 分压到约 3.3V。
 - 若雷达 TX 本身为 3.3V，不要分压过度，可只串 1K 做保护。
 
+## ESP-SensairShuttle 外接 GPIO 接口
+
+官方 External Interface 原理图中，外接 GPIO 4Pin 连接器标号为 `CN4`，型号标注为 `HC-1.0-4PWT`，因此该接口应按 1.0mm 间距采购转接线，不按 1.25mm 采购。
+
+CN4 引脚顺序：
+
+```text
+1 -> GPIO5 / EXT_IO2
+2 -> GPIO4 / EXT_IO1
+3 -> VCC_3V3
+4 -> GND
+```
+
+第一阶段只建议使用：
+
+```text
+ESP CN4 GPIO4 -> 读取 LD2410D UART_Tx
+ESP CN4 GND   -> 与雷达供电侧共地
+```
+
+注意：CN4 第 3 脚是 `VCC_3V3`，不是 5V。LD2410D 的 VCC 需要 5V，第一阶段不要把雷达 VCC 接到 CN4 的 `VCC_3V3`。
+
 ## 待确认
 
-- ESP-SensairShuttle 实际外置引脚编号。
-- 哪个 GPIO 最适合做 UART RX。
+- LD2410D 模块端 5Pin 小插座的实际间距，用卡尺或卖家规格确认后再买对应转杜邦线。
 - 板子插入电脑后枚举出的真实 COM 口：COM17。
 
 ## 当前雷达测试固件
@@ -47,9 +75,9 @@ E:\iot\esp_projects\radar_uart_test
 默认接线：
 
 ```text
-LD2410D VCC -> ESP-SensairShuttle 5V
-LD2410D GND -> ESP-SensairShuttle GND
-LD2410D TX  -> ESP-SensairShuttle GPIO4
+LD2410D VCC -> USB-TTL 5V 或雷达底板 5V 供电
+LD2410D GND -> ESP-SensairShuttle GND 和供电侧 GND 共地
+LD2410D TX  -> 1K 电阻 -> ESP-SensairShuttle CN4 GPIO4
 LD2410D RX  -> 暂不接
 ```
 
