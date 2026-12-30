@@ -1,3 +1,10 @@
+"""Legacy document builder kept for history.
+
+Do not use this script for the current project plan. It describes the retired
+LD2410D-first route. The active builder is tools/build_master_plan_docx.py and
+the active source is docs/PROJECT_MASTER_PLAN.md.
+"""
+
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT

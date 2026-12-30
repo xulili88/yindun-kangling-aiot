@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "event_id": "demo-002-sedentary_candidate",
+  "device_id": "esp32c5-csi-demo",
+  "timestamp_ms": 1784373600000,
+  "event": "sedentary_candidate",
+  "previous_event": "still",
+  "presence": true,
+  "motion": "still",
+  "state_duration_s": 1800,
+  "activity_score": 6,
+  "radar_available": false,
+  "radar_presence": null,
+  "reason_codes": [
+    "CSI_PRESENCE_TRUE",
+    "STATE_DURATION_EXCEEDED",
+    "RADAR_UNAVAILABLE"
+  ],
+  "requires_notification": true
+}

@@ -1,65 +1,45 @@
-#include <stdio.h>
-#include <string.h>
-
 #include "driver/gpio.h"
-#include "driver/uart.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-#define RADAR_UART_NUM UART_NUM_1
-#define RADAR_UART_BAUD_RATE 256000
-#define RADAR_UART_RX_PIN GPIO_NUM_4
-#define RADAR_UART_TX_PIN UART_PIN_NO_CHANGE
-#define RADAR_UART_BUF_SIZE 1024
+#define RADAR_OUT_PIN GPIO_NUM_4
 
-static const char *TAG = "RADAR_UART";
+static const char *TAG = "RADAR_GPIO";
 
-static void radar_uart_init(void)
+static void radar_gpio_init(void)
 {
-    const uart_config_t uart_config = {
-        .baud_rate = RADAR_UART_BAUD_RATE,
-        .data_bits = UART_DATA_8_BITS,
-        .parity = UART_PARITY_DISABLE,
-        .stop_bits = UART_STOP_BITS_1,
-        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
-        .source_clk = UART_SCLK_DEFAULT,
+    gpio_config_t io_conf = {
+        .pin_bit_mask = 1ULL << RADAR_OUT_PIN,
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
     };
 
-    ESP_ERROR_CHECK(uart_driver_install(
-        RADAR_UART_NUM,
-        RADAR_UART_BUF_SIZE * 2,
-        0,
-        0,
-        NULL,
-        0));
-    ESP_ERROR_CHECK(uart_param_config(RADAR_UART_NUM, &uart_config));
-    ESP_ERROR_CHECK(uart_set_pin(
-        RADAR_UART_NUM,
-        RADAR_UART_TX_PIN,
-        RADAR_UART_RX_PIN,
-        UART_PIN_NO_CHANGE,
-        UART_PIN_NO_CHANGE));
+    ESP_ERROR_CHECK(gpio_config(&io_conf));
 
-    ESP_LOGI(TAG, "LD2410D UART initialized");
-    ESP_LOGI(TAG, "Connect LD2410D TX -> ESP32-C5 GPIO%d, GND -> GND, VCC -> 5V", RADAR_UART_RX_PIN);
-    ESP_LOGI(TAG, "Baud rate: %d", RADAR_UART_BAUD_RATE);
+    ESP_LOGI(TAG, "LD2410D OUT GPIO test started");
+    ESP_LOGI(TAG, "Connect LD2410D OUT -> 1K -> ESP32-C5 GPIO%d", RADAR_OUT_PIN);
+    ESP_LOGI(TAG, "Connect ESP32-C5 GPIO%d -> 2K -> GND if using 5V-safe divider", RADAR_OUT_PIN);
+    ESP_LOGI(TAG, "Make sure LD2410D GND, USB-TTL GND, and ESP32-C5 GND are connected together");
 }
 
 void app_main(void)
 {
-    uint8_t data[128];
+    int last_level = -1;
 
-    ESP_LOGI(TAG, "Radar UART raw dump test started");
-    radar_uart_init();
+    radar_gpio_init();
 
     while (1) {
-        int len = uart_read_bytes(RADAR_UART_NUM, data, sizeof(data), pdMS_TO_TICKS(500));
-        if (len > 0) {
-            ESP_LOGI(TAG, "RX %d bytes", len);
-            ESP_LOG_BUFFER_HEX(TAG, data, len);
-        } else {
-            ESP_LOGW(TAG, "No radar bytes. Check VCC/GND/TX->GPIO%d and baud rate.", RADAR_UART_RX_PIN);
+        int level = gpio_get_level(RADAR_OUT_PIN);
+
+        if (level != last_level) {
+            ESP_LOGI(TAG, "GPIO%d=%d radar_presence=%s",
+                     RADAR_OUT_PIN,
+                     level,
+                     level ? "YES" : "NO");
+            last_level = level;
         }
 
         vTaskDelay(pdMS_TO_TICKS(500));

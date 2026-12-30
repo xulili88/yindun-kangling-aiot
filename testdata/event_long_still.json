@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "event_id": "demo-003-long_still",
+  "device_id": "esp32c5-csi-demo",
+  "timestamp_ms": 1784371800000,
+  "event": "long_still",
+  "previous_event": "still",
+  "presence": true,
+  "motion": "still",
+  "state_duration_s": 300,
+  "activity_score": 8,
+  "radar_available": false,
+  "radar_presence": null,
+  "reason_codes": [
+    "CSI_PRESENCE_TRUE",
+    "STATE_DURATION_EXCEEDED",
+    "RADAR_UNAVAILABLE"
+  ],
+  "requires_notification": true
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "event_id": "demo-001-fall_candidate",
+  "device_id": "esp32c5-csi-demo",
+  "timestamp_ms": 1784370000000,
+  "event": "fall_candidate",
+  "previous_event": "active",
+  "presence": true,
+  "motion": "still",
+  "state_duration_s": 45,
+  "activity_score": 8,
+  "radar_available": false,
+  "radar_presence": null,
+  "reason_codes": [
+    "STRONG_ACTIVITY_THEN_STILL",
+    "STATE_DURATION_EXCEEDED",
+    "RADAR_UNAVAILABLE"
+  ],
+  "requires_notification": true
+}

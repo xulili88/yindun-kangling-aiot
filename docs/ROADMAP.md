@@ -1,73 +1,104 @@
 # 项目路线图
 
-## 第 1 阶段：环境和开发板验证
+本路线图是 `PROJECT_MASTER_PLAN.md` 的阶段摘要。
 
-目标：证明 ESP32-C5 开发环境可用，开发板能烧录和串口监控。
+## L1：环境与开发板验证
 
-验收标准：
+状态：已完成。
 
-- `idf.py build` 成功。
-- 电脑识别 ESP-SensairShuttle 的真实 COM 口。
-- `idf.py -p COMx flash monitor` 能看到 hello_world 输出。
+- ESP-IDF v5.5.2。
+- ESP32-C5 编译、烧录和串口验证。
+- 当前开发板端口 COM17。
 
-当前进展：
+## L2：Wi-Fi CSI / esp-radar 最小验证
 
-- ESP-IDF v5.5.2 已安装。
-- `hello_world_c5` 已针对 `esp32c5` 编译成功。
-- 已通过 COM17 烧录并运行 hello_world。
+状态：已完成。
 
-## 第 2 阶段：LD2410D 原始数据读取
+- 乐鑫官方 `esp-csi` 仓库。
+- `esp-radar/console_test`。
+- 手机热点连接。
+- `CSI_DATA`、`RADAR_DADA` 和官方可视化工具。
+- 有人和运动状态初步验证。
 
-目标：不要先写复杂解析，先确认雷达硬件、电平、波特率、串口接线都可靠。
+继续优化：三状态训练、阈值和静止误报。
 
-验收标准：
+## L3：真实 CSI 接入本地仪表盘
 
-- USB-TTL 或 ESP32-C5 能读到 LD2410D 原始字节。
-- 人靠近、离开、静止时数据有变化。
-- 记录雷达供电、电平和实际接线图。
+状态：大部分完成。
 
-当前进展：
+- CSI 串口桥已完成。
+- 仪表盘已读取真实 CSI。
+- 参数已改为 CSI 波形抖动、活动强度和状态持续。
+- 已预留雷达字段。
 
-- `esp_projects/radar_uart_test` 已创建。
-- 默认配置：UART1，RX GPIO4，波特率 256000。
-- 工程已针对 ESP32-C5 编译成功。
+剩余：统一协议 v1、回放工具和标准数据集。
 
-## 第 3 阶段：最小状态解析
+## L4：LD2410D 辅助校验
 
-目标：把雷达数据转成比赛演示能用的状态。
+状态：待完成。
 
-输出主题建议：
+执行顺序：
 
-- `home/yindun/presence`: `ON` / `OFF`
-- `home/yindun/motion`: `none` / `still` / `active`
-- `home/yindun/event`: `normal` / `long_still` / `night_active` / `suspected_fall`
+1. 独立 UART/Type-C 原始数据测试。
+2. 按用户手册解析存在、运动和距离等可用字段。
+3. 输出统一雷达状态。
+4. 先通过电脑桥接联调融合。
+5. 最终通过 UART 接入 ESP32-C5。
 
-## 第 4 阶段：MQTT 和本地联动
+## L5：MQTT / Home Assistant
 
-目标：形成可演示闭环。
+状态：待开始。
 
-验收标准：
+- Mosquitto Broker。
+- ESP32-C5 或桥接程序发布统一 MQTT 消息。
+- HA 仪表盘、历史记录和自动化。
+- 网络断开和自动重连测试。
 
-- MQTTX/MQTT Explorer 能订阅 `home/yindun/#`。
-- Home Assistant 或替代仪表盘能显示实时状态。
-- LED、蜂鸣器或继电器能响应事件。
+## L6：融合与居家监护事件
 
-## 第 5 阶段：大模型和手机通知
+状态：待开始。
 
-目标：满足赛题“云端大模型”要求，同时保持报警稳定。
+事件：
 
-原则：
+```text
+empty
+active
+still
+uncertain
+long_still
+sedentary_candidate
+fall_candidate
+```
 
-- 本地规则负责判断事件。
-- 大模型只负责生成简洁提醒文本。
-- 大模型失败时退回固定模板。
+要求：时间窗口、防抖、原因码、雷达缺失降级。
 
-## 第 6 阶段：加分项
+## L7：豆包大模型与手机通知
 
-优先级：
+状态：待开始。
 
-1. Wi-Fi CSI motion score 曲线。
-2. ESP-SensairShuttle 语音控制。
-3. 板载 BME690、BMI270/BMM350 数据扩展。
+- 疑似跌倒报警。
+- 久坐提醒。
+- 每日简单健康状态总结。
+- 手机通知。
+- 云端失败时固定模板降级。
 
-加分项不能影响 L1-L5 演示稳定性。
+## L8：全系统联调
+
+```text
+真实 CSI
+-> 雷达辅助校验
+-> 融合事件
+-> MQTT / Home Assistant
+-> 豆包大模型
+-> 手机通知
+```
+
+## L9：参赛材料
+
+- 技术报告。
+- PPT。
+- 1 到 5 分钟演示视频。
+- GitHub 项目说明和代码。
+- 测试记录、截图和答辩问题清单。
+
+详细任务、成员分工和验收要求见 `PROJECT_MASTER_PLAN.md`。

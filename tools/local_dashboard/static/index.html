@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>隐盾·康灵 本地模拟仪表盘</title>
+    <title>隐盾·康灵 CSI 监测仪表盘</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -18,12 +19,12 @@
           </div>
           <div>
             <h1>隐盾·康灵</h1>
-            <p>雷达居家存在监测 · 本地模拟</p>
+            <p>ESP32-C5 Wi-Fi CSI 居家存在监测</p>
           </div>
         </div>
         <div class="top-status">
           <span class="status-dot" id="deviceDot"></span>
-          <span id="deviceText">模拟在线</span>
+          <span id="deviceText">等待 CSI 数据</span>
           <span class="divider"></span>
           <span id="clock">--:--:--</span>
         </div>
@@ -59,8 +60,8 @@
 
           <div class="metric-row">
             <div>
-              <p class="field-label">雷达信号质量</p>
-              <strong id="signalValue">强</strong>
+              <p class="field-label">CSI 活动等级</p>
+              <strong id="signalValue">低</strong>
             </div>
             <span class="signal-bar"><i id="signalBar"></i></span>
           </div>
@@ -93,39 +94,39 @@
         <section class="panel metrics-panel" aria-labelledby="metricsTitle">
           <div class="panel-header">
             <h2 id="metricsTitle">实时指标</h2>
-            <span class="device-id">sensair-c5-demo</span>
+            <span class="device-id" id="deviceId">esp32c5-csi-demo</span>
           </div>
 
           <div class="metric-card">
-            <p class="field-label">人体距离</p>
-            <div class="big-number"><span id="distanceValue">1.86</span><small>m</small></div>
-            <canvas id="distanceChart" width="360" height="72"></canvas>
+            <p class="field-label">CSI 波形抖动</p>
+            <div class="big-number"><span id="jitterValue">0.000000</span></div>
+            <canvas id="jitterChart" width="360" height="72"></canvas>
           </div>
 
           <div class="metric-card">
-            <p class="field-label">雷达能量</p>
+            <p class="field-label">CSI 活动强度</p>
             <div class="big-number amber"><span id="energyValue">74</span><small>/100</small></div>
             <canvas id="energyChart" width="360" height="72"></canvas>
           </div>
 
           <div class="metric-card">
-            <p class="field-label">异常持续计时</p>
-            <div class="timer" id="abnormalTimer">00:00</div>
-            <p class="muted">阈值：05:00，当前用于演示可缩短触发</p>
+            <p class="field-label">当前状态持续</p>
+            <div class="timer" id="stateTimer">00:00</div>
+            <p class="muted">状态发生变化后重新计时</p>
           </div>
         </section>
       </main>
 
       <footer class="control-bar">
         <div class="device-info">
-          <span>设备：ESP32-C5 模拟源</span>
-          <span>协议：预留 MQTT JSON</span>
+          <span>设备：ESP32-C5 CSI</span>
+          <span>辅助雷达：待接入</span>
           <span id="lastPayload">等待数据</span>
         </div>
         <div class="actions">
           <button class="primary" id="startBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z" /></svg>
-            开始模拟
+            开始监测
           </button>
           <button id="pauseBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" /></svg>

@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "mode": "csi_only",
+  "radar_postponed": true,
+  "formal": {
+    "strong_activity_score": 70,
+    "fall_quiet_seconds": 30,
+    "long_still_seconds": 300,
+    "sedentary_seconds": 1800
+  },
+  "demo": {
+    "strong_activity_score": 55,
+    "fall_quiet_seconds": 10,
+    "long_still_seconds": 20,
+    "sedentary_seconds": 40
+  },
+  "adaptive_calibration": {
+    "calibration_delay_seconds": 10,
+    "baseline_seconds": 30,
+    "window_seconds": 8,
+    "samples_per_second": 5,
+    "presence_z": 0.8,
+    "active_z": 1.7,
+    "active_instant_z": 2.1,
+    "active_std_z": 1.7,
+    "stable_seconds": 1,
+    "zscore_activity_scale": 30,
+    "baseline_noise": "median_abs_deviation_or_iqr",
+    "primary_feature": "waveform_jitter",
+    "keeps_official_fields": true
+  }
+}
